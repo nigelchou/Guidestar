@@ -23,8 +23,14 @@ from mlxtend.feature_selection import SequentialFeatureSelector as SFS
 main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
 
 
-GS_filepath = os.path.join(main_dir, 'Data/100uM/output/colocalisation/colocaldist4_20240610/Cell_LM39_25FOVs_GuidestarGenes_training.csv')
-merfish_filepath = os.path.join(main_dir, 'Data/100uM/output/colocalisation/colocaldist4_20240610/Cell_LM39_25FOVs_MerfishData.csv')
+# The data folders are set once in the dataset's .yml file.
+import yaml
+with open('../genebitdict_cell.yml') as f:
+    info_dict = yaml.load(f, Loader=yaml.FullLoader)
+coloc_dir = os.path.join(main_dir, info_dict['colocalisation_outpath'])
+
+GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training.csv')
+merfish_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_MerfishData.csv')
 fpkm_path = os.path.join(main_dir, 'Data/100uM/codebook/fpkm_data.tsv')
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 

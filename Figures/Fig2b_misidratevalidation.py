@@ -10,13 +10,24 @@ from scipy.stats import pearsonr
 import sys
 from utilsN.FPKM_functions import *
 
+# ---- Main folder = the repository folder, which holds Data/ (layout described in Data/README.md). ----
+# Run this from the folder the file is in, or set the environment variable GUIDESTAR_MAIN_DIR to the repository path.
+main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
+
+import yaml
+def data_folder(yml_file, key):
+    """Read a data folder (set once per dataset) from the dataset's .yml file."""
+    with open(yml_file) as f:
+        return os.path.join(main_dir, yaml.load(f, Loader=yaml.FullLoader)[key])
+
 output_dir = '/path_to_output_folder/'
 
 ### CELL ###
-GS_filepath = 'Cell_LM39_25FOVs_GuidestarGenes_training_extendedmisid.csv'
-merfish_filepath = 'Cell_LM39_25FOVs_MerfishData_extendedmisid.csv'
+coloc_dir = data_folder('../genebitdict_cell.yml', 'colocalisation_outpath')
+GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training_extendedmisid.csv')
+merfish_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_MerfishData_extendedmisid.csv')
 misid_filepath = '../DataForFigures/BFT_misid_cell_extended.csv'
-fpkm_path = '../DataForFigures/cell_fpkm_data.tsv'
+fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 genelist = ['Acly', 'Gpam','Hnf4a','Ube2z']
 

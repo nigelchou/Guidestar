@@ -24,7 +24,11 @@ from utilsN.FPKM_functions import *
 main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
 
 
-base_dir = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/output/user_86FOVs_mag0_10_lc350_20250929_1705/final_ver')
+# The data folders are set once in the dataset's .yml file.
+import yaml
+with open('../genebitdict_brain.yml') as f:
+    info_dict = yaml.load(f, Loader=yaml.FullLoader)
+base_dir = os.path.join(main_dir, info_dict['merfish_outpath'], 'final_ver')
 GS_filepath = os.path.join(base_dir, 'Tissue_LM50GS_86FOVs_GuidestarGenes_training_set1.csv')
 GS_genes_data = pd.read_csv(GS_filepath)
 print('fovs used:', np.unique(GS_genes_data['fov']))
