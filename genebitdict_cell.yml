@@ -1,5 +1,7 @@
-raw_folder: '/path_to_raw_data/' #folder contain smfish/merfish raw ie. cells/100uM_data/
-merfish_outpath: '/path_to_raw_data/output/user_25FOVs_mag0_10_lc400_20230312_1559/' #folder contain merfish analysis
+# Paths are relative to the repository folder (main_dir); absolute paths also work.
+raw_folder: 'Data/100uM/' # folder with the raw images, calibration and codebook
+merfish_outpath: 'Data/100uM/output/user_25FOVs_mag0_10_lc400_20240606_1743/' # decoding output folder: change this to your own run
+colocalisation_outpath: 'Data/100uM/output/colocalisation/' # colocalisation csv files are written here and read from here
 gene_list_merfish: ['Gpam', 'Hnf4a','Ube2z', 'Acly'] #gene to analyse 
 
 gene_bit_dict_guidestar : {'Cy5_01':'Gpam','Cy7_00':'Hnf4a','Cy7_01':'Ube2z', 'Cy5_00':'Acly'} #gene to smfish image name

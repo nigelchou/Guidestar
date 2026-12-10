@@ -1,42 +1,46 @@
+import sys
+sys.path.append("..")
+
 import pandas as pd
 import os
 from Guidestar_colocalisation.ColocalisationPipelineFunctions_v3 import *
 import yaml
 import matplotlib.pyplot as plt
-import sys
-sys.path.append("..")
 
 def txt_to_dict(yml_file):
     with open(yml_file) as file:
         user_dict= yaml.load(file, Loader=yaml.FullLoader)
     return user_dict
 
+# ---- Main folder = the repository folder, which holds Data/ (layout described in Data/README.md). ----
+# Run this from the folder the file is in, or set the environment variable GUIDESTAR_MAIN_DIR to the repository path.
+main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
+
 ### Input Parameters ###
+# The data folders (raw images, decoding output, colocalisation output) are set in the .yml file given by info_path.
 
 ### CELL ###
 dataset_name = 'Cell_LM39_25FOVs'
 info_path = '../genebitdict_cell.yml'
-coord_cache_path = '/path_to_raw_data/output/user_25FOVs_mag0_10_lc400_20230312_1559'
-fpkm_path = '../DataForFigures/cell_fpkm_data.tsv'
-output_path = '/path_to_output_folder/'
+fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
 nfov = 25
 
 ### LIVER ###
 # dataset_name = 'Liver_LM39_49FOVs'
 # info_path = '../genebitdict_liver.yml'
-# coord_cache_path = '/path_to_raw_data/output/user_49FOVs_mag0_10_lc400_20240722_2210'
-# fpkm_path = '../DataForFigures/liver_fpkm_data.tsv'
-# output_path = '/path_to_output_folder/'
+# fpkm_path = '../Data/60uM/codebook/fpkm_data.tsv'
 # nfov = 49
 
 info_dict = txt_to_dict(info_path)
-raw_folder = info_dict['raw_folder']
+raw_folder = os.path.join(main_dir, info_dict['raw_folder'])
 gene_threshold_dict = info_dict['gene_threshold_dict']
 gene_bit_dict_merfish = info_dict['gene_bit_dict_merfish']
 gene_bit_dict_Guidestar = info_dict['gene_bit_dict_guidestar']
 bit_gene_dict_Guidestar = info_dict['bit_gene_dict_guidestar']
 gene_list_merfish = info_dict['gene_list_merfish']
-merfish_path = info_dict['merfish_outpath']
+merfish_path = os.path.join(main_dir, info_dict['merfish_outpath'])
+coord_cache_path = merfish_path.rstrip('/')  # decoding output folder
+output_path = os.path.join(main_dir, info_dict['colocalisation_outpath'])
 
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 allgene_list_merfish = [i for i in df_fpkm.iloc[:,0] if 'Blank' not in i]
@@ -57,8 +61,9 @@ Merfish_colocalised_spots, Merfish_only_spots, Guidestar_colocalised_spots, Guid
 
 ### Visualisations ###
 gene_viz = 'Hnf4a'
-GS_img = readDoryImg('/path_to_raw_data/Cy7_03_12.dax')
-merfish_mip_img = readDoryImg('/path_to_raw_data/output/user_49FOVs_mag0_10_lc400_20230212_2135/FOV_12_normalized_clipped_1x2048x2048_maxintprojected_scaledtomax.dax')
+# example images: Guidestar bit image and MERFISH maximum-intensity projection of the same FOV (file names shown are for the liver dataset)
+GS_img = readDoryImg(os.path.join(raw_folder, 'Cy7_03_12.dax'))
+merfish_mip_img = readDoryImg(os.path.join(merfish_path, 'FOV_12_normalized_clipped_1x2048x2048_maxintprojected_scaledtomax.dax'))
 reg_merfish_mip_img,_ = register_slice(GS_img,merfish_mip_img)
 
 plt.figure()

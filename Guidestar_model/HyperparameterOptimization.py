@@ -23,7 +23,13 @@ from utilsN.FPKM_functions import *
 main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
 
 
-GS_filepath = os.path.join(main_dir, 'Data/100uM/output/colocalisation/colocaldist4_20230312/Cell_LM39_25FOVs_GuidestarGenes_training_dist4.csv')
+# The data folders are set once in the dataset's .yml file.
+import yaml
+with open('../genebitdict_cell.yml') as f:
+    info_dict = yaml.load(f, Loader=yaml.FullLoader)
+coloc_dir = os.path.join(main_dir, info_dict['colocalisation_outpath'])
+
+GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training.csv')
 GS_genes_data = pd.read_csv(GS_filepath)
 print('fovs used:', np.unique(GS_genes_data['fov']))
 

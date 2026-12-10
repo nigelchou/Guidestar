@@ -30,7 +30,13 @@ from DiscretisationFunctions import *
 main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
 
 
-GS_filepath = os.path.join(main_dir, 'Data/60uM/output/colocalisation/colocaldist4_20240723_try2/Liver_LM39_49FOVs_GuidestarGenes_training.csv')
+# The data folders are set once in the dataset's .yml file.
+import yaml
+with open('../genebitdict_liver.yml') as f:
+    info_dict = yaml.load(f, Loader=yaml.FullLoader)
+coloc_dir = os.path.join(main_dir, info_dict['colocalisation_outpath'])
+
+GS_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_GuidestarGenes_training.csv')
 GS_genes_data = pd.read_csv(GS_filepath)
 output_dir = os.path.join(main_dir, 'Data/model_optimisation/20240723/')
 

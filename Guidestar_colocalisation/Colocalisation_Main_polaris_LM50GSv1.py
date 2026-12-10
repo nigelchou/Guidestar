@@ -25,7 +25,7 @@ info_path = '../genebitdict_brain.yml'
 coord_cache_path = os.path.join(base_dir, 'output/Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_no_butter2d/polaris_LM50GS_result_edgecrop')
 fpkm_path = os.path.join(base_dir, "codebook/fpkm_data.txt")
 # output_path = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/output/Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_no_butter2d/colocalization_output_20250929_1705_final')
-output_path = os.path.join(coord_cache_path, 'colocalization_output_20250929_1705_final')
+output_path = os.path.join(coord_cache_path, 'colocalization_output')
 nfov = 86
 
 if not os.path.exists(output_path):
@@ -146,7 +146,7 @@ def create_Merfish_obj_polaris(csv_file_folder, gene_list, microscope_type):
         spot_obj_list.append(spot_obj)
     return Spots(spot_obj_list)
 
-merfish_path = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/output/user_86FOVs_mag0_10_lc350_20250929_1705/') # to load the mip dax files
+merfish_path = os.path.join(main_dir, info_dict['merfish_outpath']) # to load the mip dax files
 triton_channel_dict = {'Cy7':0, #channel name: frame number in tif
                        'Cy5':1,
                        'Alexa594':2}

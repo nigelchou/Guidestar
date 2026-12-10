@@ -18,17 +18,17 @@ def txt_to_dict(yml_file):
 ### Input Parameters ###
 #tissue
 dataset_name = 'Tissue_LM50GS_86FOVs'
-info_path = '../genebitdict_brain.yml'
-coord_cache_path = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/output/user_86FOVs_mag0_10_lc350_20250929_1705/')
+info_path = '../genebitdict_brain.yml'  # the data folders (raw images, decoding output) are set in this file
 fpkm_path = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/codebook/fpkm_data.txt')
-output_path = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/output/user_86FOVs_mag0_10_lc350_20250929_1705/final_ver/')
 nfov = 10 #10*10 for triton
-
-if not os.path.exists(output_path):
-    os.mkdir(output_path)
 
 info_dict = txt_to_dict(info_path)
 raw_folder = os.path.join(main_dir, info_dict['raw_folder'])
+coord_cache_path = os.path.join(main_dir, info_dict['merfish_outpath'])  # decoding output folder
+output_path = os.path.join(coord_cache_path, 'final_ver/')
+
+if not os.path.exists(output_path):
+    os.mkdir(output_path)
 
 ## modified for double GS triton img ##
 gene_list_merfish = info_dict['gene_list_merfish']
@@ -135,7 +135,7 @@ Allgenes_Merfish_df.to_csv(os.path.join(output_path, dataset_name + '_MerfishDat
 print('Done!')
 
 ### Visualization ###
-visual_output_path = os.path.join(output_path, '/check_edge_spot_detect')
+visual_output_path = os.path.join(output_path, 'check_edge_spot_detect')
 if not os.path.exists(visual_output_path):
     os.mkdir(visual_output_path)
 

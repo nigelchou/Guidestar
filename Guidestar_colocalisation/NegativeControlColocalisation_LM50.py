@@ -20,15 +20,15 @@ def txt_to_dict(yml_file):
 ### mBrain ###
 dataset_name = 'mBrain_LM50GS_86FOVs'
 _BASE = os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3')
-info_path = '../genebitdict_brain.yml'
-coord_cache_path = os.path.join(_BASE, 'output/user_86FOVs_mag0_10_lc350_20250929_1705/')
+info_path = '../genebitdict_brain.yml'  # the data folders (raw images, decoding output) are set in this file
 fpkm_path = os.path.join(_BASE, 'codebook/fpkm_data.txt')
-output_path = os.path.join(_BASE, 'output/user_86FOVs_mag0_10_lc350_20250929_1705/final_ver/GS_model_result/')
-save_coord_path = coord_cache_path  + '/coords_cache_BFS_assigned'
 GS_genes_list = ['Slc1a2', 'Cacna1i', 'Cacna1a']
 
 info_dict = txt_to_dict(info_path)
 raw_folder = os.path.join(main_dir, info_dict['raw_folder'])
+coord_cache_path = os.path.join(main_dir, info_dict['merfish_outpath'])  # decoding output folder
+output_path = os.path.join(coord_cache_path, 'final_ver/GS_model_result/')
+save_coord_path = coord_cache_path  + '/coords_cache_BFS_assigned'
 gene_threshold_dict = info_dict['gene_threshold_dict']
 gene_bit_dict_merfish = info_dict['gene_bit_dict_merfish']
 bit_gene_dict_Guidestar = info_dict['bit_gene_dict_guidestar']

@@ -20,9 +20,18 @@ from sklearn.pipeline import Pipeline
 from Guidestar_model.DiscretisationFunctions import *
 from utilsN.FPKM_functions import *
 
-GS_filepath = 'Cell_LM39_25FOVs_GuidestarGenes_training.csv'
-merfish_filepath = 'Cell_LM39_25FOVs_MerfishData.csv'
-fpkm_path = '../DataForFigures/cell_fpkm_data.tsv'
+# ---- Main folder = the repository folder, which holds Data/ (layout described in Data/README.md). ----
+# Run this from the folder the file is in, or set the environment variable GUIDESTAR_MAIN_DIR to the repository path.
+main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
+
+# The colocalisation folder is set once in the dataset's .yml file.
+import yaml
+with open('../genebitdict_cell.yml') as f:
+    coloc_dir = os.path.join(main_dir, yaml.load(f, Loader=yaml.FullLoader)['colocalisation_outpath'])
+
+GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training.csv')
+merfish_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_MerfishData.csv')
+fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 
 GS_genes_data = pd.read_csv(GS_filepath)

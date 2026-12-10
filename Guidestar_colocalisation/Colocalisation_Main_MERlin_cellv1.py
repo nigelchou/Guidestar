@@ -19,10 +19,10 @@ def txt_to_dict(yml_file):
 ### Input Parameters ###
 ### CELL ###
 dataset_name = 'MERlin_LM39_cell_25FOVs'
-info_path = '../genebitdict_cell_benchmarking.yml'
-coord_cache_path = os.path.join(main_dir, 'Data/benchmarking/merlin/analysis_20260520_124159_upsample50_misid0_05/100uM_data/AdaptiveFilterBarcodes/')
+info_path = '../genebitdict_cell.yml'  # the raw image and decoding output folders are set in this file
+coord_cache_path = os.path.join(main_dir, 'Data/benchmarking/merlin/cell/') # folder containing the Adaptivefilter_{FOV}.csv files
 fpkm_path = os.path.join(main_dir, "Data/100uM/codebook/fpkm_data.tsv")
-output_path = os.path.join(coord_cache_path, 'colocalization_output_20240606_1743')
+output_path = os.path.join(coord_cache_path, 'colocalization_output')
 nfov = 25
 
 if not os.path.exists(output_path):
@@ -73,7 +73,7 @@ def create_Merfish_obj_MERlin(csv_file_folder, gene_list, df_fpkm):
 fov_list = [i for i in range(nfov)]
 distance_threshold = 4 # colocalisation distance
 
-merfish_path = os.path.join(main_dir, "Data/100uM/output/user_25FOVs_mag0_10_lc400_20240606_1743/") # to load the mip dax files
+merfish_path = os.path.join(main_dir, info_dict['merfish_outpath']) # to load the mip dax files
 group_spot_merfish = create_Merfish_obj_MERlin(coord_cache_path, gene_list_merfish, df_fpkm)
 group_spot_merfish_shift = create_shift_spot_obj(raw_folder,  merfish_path, bit_gene_dict_Guidestar, group_spot_merfish)
 group_spots_Guidestar = create_Guidestar_obj(raw_folder , gene_bit_dict_Guidestar, gene_threshold_dict, [300,None], fov_list)
@@ -137,7 +137,7 @@ import numpy as np
 gene_viz = 'Acly'
 fov = '00'
 GS_img = readDoryImg(os.path.join(main_dir, f'Data/100uM/{bit_gene_dict_Guidestar[gene_viz]}_{fov}.dax'))
-merfish_mip_img = readDoryImg(os.path.join(main_dir, f'Data/100uM/output/user_25FOVs_mag0_10_lc400_20240606_1743/FOV_{fov}_normalized_clipped_1x2048x2048_maxintprojected_scaledtomax.dax'))
+merfish_mip_img = readDoryImg(os.path.join(merfish_path, f'FOV_{fov}_normalized_clipped_1x2048x2048_maxintprojected_scaledtomax.dax'))
 reg_merfish_mip_img,_ = register_slice(GS_img,merfish_mip_img)
 plt.figure(figsize=(50,50))
 plt.imshow(GS_img,cmap='gray', vmin=0, vmax=np.percentile(GS_img, 99.9))

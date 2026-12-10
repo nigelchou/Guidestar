@@ -3,11 +3,20 @@ import numpy as np
 import os
 from FPKM_functions import *
 
+# ---- Main folder = the repository folder, which holds Data/ (layout described in Data/README.md). ----
+# Run this from the folder the file is in, or set the environment variable GUIDESTAR_MAIN_DIR to the repository path.
+main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
+
+# The colocalisation folder is set once in the dataset's .yml file.
+import yaml
+with open('../genebitdict_liver.yml') as f:
+    coloc_dir = os.path.join(main_dir, yaml.load(f, Loader=yaml.FullLoader)['colocalisation_outpath'])
+
 # Edit these for your dataset (output: BFT_misid_<dataset_name>_extended.csv)
 dataset_name = "Liver"
-GS_filepath = '/path_to_colocalisation_output/Liver_LM39_49FOVs_GuidestarGenes_training.csv'
-merfish_filepath = '/path_to_colocalisation_output/Liver_LM39_49FOVs_MerfishData.csv'
-fpkm_path = '../DataForFigures/liver_fpkm_data.tsv'
+GS_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_GuidestarGenes_training.csv')
+merfish_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_MerfishData.csv')
+fpkm_path = '../Data/60uM/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 output_dir = '/path_to_output_folder/'
 

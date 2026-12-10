@@ -613,8 +613,12 @@ def _make_config(name: str) -> SpotConfig:
     )
 
 _BASE = os.path.join(main_dir, "Data/20250728_Lm50GS_mbrain_3cT3")
+# The decoding output folder is set once in genebitdict_brain.yml.
+import yaml
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'genebitdict_brain.yml')) as f:
+    _MERFISH_OUT = os.path.join(main_dir, yaml.load(f, Loader=yaml.FullLoader)['merfish_outpath'])
 # MERFISH; Guidestar loading
-_MERFISH_CSV = os.path.join(_BASE, 'output/user_86FOVs_mag0_10_lc350_20250929_1705/final_ver/GS_model_result/merfish_full_data_GS_pred_output_p_crop_edge.csv') # GS output
+_MERFISH_CSV = os.path.join(_MERFISH_OUT, 'final_ver/GS_model_result/merfish_full_data_GS_pred_output_p_crop_edge.csv') # GS output
 # Polaris loading
 _POLARIS_DIR = f"{_BASE}/output/Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_no_butter2d/polaris_LM50GS_result_edgecrop" #/polaris_LM50GS_result_edgecrop"
 POLARIS_PROB_THRESHOLD = 0.95

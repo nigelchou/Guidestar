@@ -42,7 +42,7 @@ extra_analysis <- c("bft")
 # BFT threshold sweep on the bft_peaks spot assignment (varying_bft script)
 run_bft_sweep   <- FALSE
 sweep_out_dir   <- file.path(load_dir, "vary_bft_seurat_analysis_19subclass", "misid")
-sweep_misid_csv <- file.path(base_dir, "output/user_86FOVs_mag0_10_lc350_20250929_1705/final_ver/BFT_misid_brain_extended.csv")
+sweep_misid_csv <- file.path("DataForFigures", "BFT_misid_brain_extended.csv")  # provided in the repository
 sweep_n_points  <- 8      # thresholds evenly spaced in misid
 sweep_bft_cap   <- Inf    # the old script computed a bft <= 0.709 filter but never
                           # used it; Inf reproduces the old behaviour, 0.709 applies it

@@ -20,10 +20,10 @@ def txt_to_dict(yml_file):
 # #Tissue
 dataset_name = 'Polaris_LM39_49FOVs'
 main_path = os.path.join(main_dir, 'Data/benchmarking/polaris/liver')
-info_path = '../genebitdict_liver_benchmarking.yml'
+info_path = '../genebitdict_liver.yml'  # the raw image and decoding output folders are set in this file
 coord_cache_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final')
 fpkm_path = os.path.join(main_dir, "Data/60uM/codebook/fpkm_data.tsv")
-output_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final/polaris_LM39tissue_result_edgecrop/colocalization_output_20240719_1026')
+output_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final/polaris_LM39tissue_result_edgecrop/colocalization_output')
 nfov = 49
 
 if not os.path.exists(output_path):
@@ -117,7 +117,7 @@ def create_Merfish_obj_polaris(csv_file_folder, gene_list, microscope_type):
         spot_obj_list.append(spot_obj)
     return Spots(spot_obj_list)
 
-merfish_path = os.path.join(main_dir, "Data/60uM/output/user_49FOVs_mag0_10_lc400_20240719_1026/") # to load the mip dax files
+merfish_path = os.path.join(main_dir, info_dict['merfish_outpath']) # to load the mip dax files
 group_spot_merfish = create_Merfish_obj_polaris(coord_cache_path, gene_list_merfish, microscope_type='Dory') # only create spot objects for GS genes (in Merfish output)
 group_spot_merfish_shift = create_shift_spot_obj(raw_folder,  merfish_path, bit_gene_dict_Guidestar, group_spot_merfish)
 group_spots_Guidestar = create_Guidestar_obj(raw_folder, gene_bit_dict_Guidestar, gene_threshold_dict, [300,None], fov_list)

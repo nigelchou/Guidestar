@@ -11,31 +11,35 @@ def txt_to_dict(yml_file):
         user_dict= yaml.load(file, Loader=yaml.FullLoader)
     return user_dict
 
+# ---- Main folder = the repository folder, which holds Data/ (layout described in Data/README.md). ----
+# Run this from the folder the file is in, or set the environment variable GUIDESTAR_MAIN_DIR to the repository path.
+main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
+
 ### Input Parameters ###
+# The data folders (raw images, decoding output, colocalisation output) are set in the .yml file given by info_path.
 ### CELL ###
 dataset_name = 'Cell_LM39_25FOVs'
 info_path = '../genebitdict_cell.yml'
-coord_cache_path = '/path_to_raw_data/output/user_25FOVs_mag0_10_lc400_20230312_1559'
-fpkm_path = '../DataForFigures/cell_fpkm_data.tsv'
-output_path = '/path_to_output_folder/'
+fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
 nfov = 25
 
 ### LIVER ###
 # dataset_name = 'Liver_LM39_49FOVs'
 # info_path = '../genebitdict_liver.yml'
-# coord_cache_path = '/path_to_raw_data/output/user_49FOVs_mag0_10_lc400_20240722_2210'
-# fpkm_path = '../DataForFigures/liver_fpkm_data.tsv'
-# output_path = '/path_to_output_folder/'
+# fpkm_path = '../Data/60uM/codebook/fpkm_data.tsv'
 # nfov = 49
 
 info_dict = txt_to_dict(info_path)
-raw_folder = info_dict['raw_folder']
+raw_folder = os.path.join(main_dir, info_dict['raw_folder'])
 gene_threshold_dict = info_dict['gene_threshold_dict']
 gene_bit_dict_merfish = info_dict['gene_bit_dict_merfish']
 gene_bit_dict_Guidestar = info_dict['gene_bit_dict_guidestar']
 bit_gene_dict_Guidestar = info_dict['bit_gene_dict_guidestar']
 gene_list_merfish = info_dict['gene_list_merfish']
-merfish_path = info_dict['merfish_outpath']
+merfish_path = os.path.join(main_dir, info_dict['merfish_outpath'])
+coord_cache_path = merfish_path.rstrip('/')  # decoding output folder
+output_path = os.path.join(main_dir, info_dict['colocalisation_outpath'])
+os.makedirs(output_path, exist_ok=True)
 
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 allgene_list_merfish = [i for i in df_fpkm.iloc[:,0] if 'Blank' not in i]

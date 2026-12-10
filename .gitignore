@@ -1,7 +1,3 @@
-# data are deposited separately; only the layout description is tracked
-Data/*
-!Data/README.md
-
 # Python / Jupyter / R
 __pycache__/
 *.pyc
@@ -14,3 +10,12 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# large files that must not be committed
+*.dax
+*.inf
+*.tif
+*.tiff
+*.hdf5
+*.h5
+Data/**/output/
