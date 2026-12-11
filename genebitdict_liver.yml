@@ -1,7 +1,7 @@
 # Paths are relative to the repository folder (main_dir); absolute paths also work.
-raw_folder: 'Data/60uM/' # folder with the raw images, calibration and codebook
-merfish_outpath: 'Data/60uM/output/user_49FOVs_mag0_10_lc400_20240719_1026/' # decoding output folder: change this to your own run
-colocalisation_outpath: 'Data/60uM/output/colocalisation/' # colocalisation csv files are written here and read from here
+raw_folder: 'Data/LM39_tissue/' # folder with the raw images, calibration and codebook
+merfish_outpath: 'Data/LM39_tissue/output/user_49FOVs_mag0_10_lc400_20240719_1026/' # decoding output folder: change this to your own run
+colocalisation_outpath: 'Data/LM39_tissue/output/colocalisation/' # colocalisation csv files are written here and read from here
 gene_list_merfish: ['Gpam', 'Hnf4a', 'Pigr', 'Igf1','Acly', 'Ube2z'] #gene to analyse 
 
 gene_bit_dict_guidestar: {'Cy5_01':'Gpam', 'Cy7_00':'Igf1', 'Cy5_02':'Ube2z', 'Cy5_00':'Acly', 'Cy7_02':'Pigr', 'Cy7_01':'Cps1', 'Cy7_03':'Hnf4a'}

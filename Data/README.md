@@ -8,14 +8,14 @@ Raw images are too large for GitHub and are deposited on Zenodo (LM39 cell line 
 
 ```
 Data/
-├── 100uM/                                   # AML-12 cell line (LM39, 25 FOVs): raw .dax/.inf images
+├── LM39_cell/                                   # AML-12 cell line (LM39, 25 FOVs): raw .dax/.inf images
 │   ├── calibration/
 │   ├── codebook/                            # codebook_data.tsv, fpkm_data.tsv
 │   └── output/
 │       ├── user_25FOVs_mag0_10_lc400_<DATE_TIME>/   # decoding output of MainScript_MERFISH_cell.py
 │       └── colocalisation/                  # colocalisation csv files
-├── 60uM/                                    # liver tissue (LM39, 49 FOVs): raw .dax/.inf images
-│   ├── calibrationDory/
+├── LM39_tissue/                                    # liver tissue (LM39, 49 FOVs): raw .dax/.inf images
+│   ├── calibration/
 │   ├── codebook/
 │   └── output/
 │       ├── user_49FOVs_mag0_10_lc400_<DATE_TIME>/   # decoding output of MainScript_MERFISH_tissue.py
@@ -38,6 +38,6 @@ Data/
 
 Notes
 
-* `MainScript_MERFISH_cell.py` and `MainScript_MERFISH_tissue.py` ask for the data folder when they start: select `Data/100uM` or `Data/60uM`.
+* `MainScript_MERFISH_cell.py` and `MainScript_MERFISH_tissue.py` ask for the data folder when they start: select `Data/LM39_cell` or `Data/LM39_tissue`.
 * The config files `genebitdict_cell.yml`, `genebitdict_liver.yml` and `genebitdict_brain.yml` hold `raw_folder`, `merfish_outpath` and (cell, liver) `colocalisation_outpath`, relative to the repository folder. After decoding, enter the name of your decoding output folder as `merfish_outpath`; the colocalisation and model scripts read it from there.
 * `LM50GS_post_cellpose_analysis_all_methods_10px.R` is run from the repository folder and expects the Allen reference files (`expression_matrix.hdf5`, `metadata.csv`) there.

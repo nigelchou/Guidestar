@@ -20,13 +20,13 @@ main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
 ### CELL ###
 dataset_name = 'Cell_LM39_25FOVs'
 info_path = '../genebitdict_cell.yml'
-fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
+fpkm_path = '../Data/LM39_cell/codebook/fpkm_data.tsv'
 nfov = 25
 
 ### LIVER ###
 # dataset_name = 'Liver_LM39_49FOVs'
 # info_path = '../genebitdict_liver.yml'
-# fpkm_path = '../Data/60uM/codebook/fpkm_data.tsv'
+# fpkm_path = '../Data/LM39_tissue/codebook/fpkm_data.tsv'
 # nfov = 49
 
 info_dict = txt_to_dict(info_path)

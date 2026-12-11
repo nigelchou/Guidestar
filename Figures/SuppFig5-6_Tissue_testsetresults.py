@@ -31,7 +31,7 @@ with open('../genebitdict_liver.yml') as f:
 
 GS_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_GuidestarGenes_training.csv')
 merfish_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_MerfishData.csv')
-fpkm_path = '../Data/60uM/codebook/fpkm_data.tsv'
+fpkm_path = '../Data/LM39_tissue/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 
 GS_genes_data = pd.read_csv(GS_filepath)

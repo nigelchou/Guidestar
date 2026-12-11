@@ -27,7 +27,7 @@ coloc_dir = data_folder('../genebitdict_cell.yml', 'colocalisation_outpath')
 GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training_extendedmisid.csv')
 merfish_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_MerfishData_extendedmisid.csv')
 misid_filepath = '../DataForFigures/BFT_misid_cell_extended.csv'
-fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
+fpkm_path = '../Data/LM39_cell/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 genelist = ['Acly', 'Gpam','Hnf4a','Ube2z']
 
