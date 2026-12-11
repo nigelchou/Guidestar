@@ -55,13 +55,23 @@ main_dir = os.environ.get('GUIDESTAR_MAIN_DIR', '..')
 ```
 By default `main_dir` is the repository folder (`'.'`, `'..'` or `'../..'`, depending on where the file sits), so no path needs editing once the data are placed in `Data/` as described in [Data/README.md](Data/README.md). Run each script or notebook from the folder it is in, with the repository folder on the Python path (IDEs such as PyCharm and Spyder do this when the repository is opened as the project). To keep the data elsewhere, set the environment variable `GUIDESTAR_MAIN_DIR` to the folder that contains `Data/`.
 
+### Datasets <a name="datasets"></a>
+
+| Folder | Library | Sample | FOVs |
+|---|---|---|---|
+| `Data/LM39_cell` | LM39 (mouse liver gene library) | AML-12 mouse hepatocyte cell line | 25 |
+| `Data/LM39_tissue` | LM39 (mouse liver gene library) | Mouse liver tissue | 49 |
+| `Data/20250728_Lm50GS_mbrain_3cT3` | LM50GS (mouse brain gene library) | Mouse brain tissue | 86 |
+
+LM39 and LM50GS are the MERFISH probe libraries used in this study: LM39 targets mouse liver genes and LM50GS targets mouse brain genes.
+
 ### Blank Fraction Threshold Decoding <a name="BFT"></a>
 Run [MainScript_MERFISH_cell](MainScript_MERFISH_cell.py) to perform decoding of MERFISH data with blank fraction thresholding to filter spots. You will be prompted to select your data directory, which should contain the raw images together with the calibration and codebook folders, as shown below. More details and descriptions of the different steps are provided as comments within the scripts.
 
 #### Data folder structure
 
     Data
-    └── 100uM                              # one folder per dataset (60uM for liver)
+    └── LM39_cell                          # one folder per dataset (LM39_tissue for liver)
         ├── calibration/                   # in this repository
         ├── codebook/                      # in this repository: codebook_data.tsv, fpkm_data.tsv
         ├── Cy5_00_00.dax, Cy5_00_00.inf   # raw images: download from Zenodo
@@ -98,15 +108,15 @@ Run [Colocalisation_Main_v1](Guidestar_colocalisation/Colocalisation_Main_v1.py)
 # example for cell line data
 dataset_name = 'Cell_LM39_25FOVs'
 info_path = '../genebitdict_cell.yml'
-fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
+fpkm_path = '../Data/LM39_cell/codebook/fpkm_data.tsv'
 nfov = 25
 ```
 
 The data folders are set once per dataset, at the top of the `.yml` file given by `info_path`, and are read from there by the colocalisation and model scripts:
 ```
-raw_folder: 'Data/100uM/'                                                   # raw images, calibration and codebook
-merfish_outpath: 'Data/100uM/output/user_25FOVs_mag0_10_lc400_DATE_TIME/'   # decoding output folder: change this to your own run
-colocalisation_outpath: 'Data/100uM/output/colocalisation/'                 # colocalisation csv files
+raw_folder: 'Data/LM39_cell/'                                                   # raw images, calibration and codebook
+merfish_outpath: 'Data/LM39_cell/output/user_25FOVs_mag0_10_lc400_DATE_TIME/'   # decoding output folder: change this to your own run
+colocalisation_outpath: 'Data/LM39_cell/output/colocalisation/'                 # colocalisation csv files
 ```
 After decoding your own data, enter the name of the output folder that was created as `merfish_outpath`. No other path needs to be changed.
 

@@ -22,7 +22,7 @@ dataset_name = 'Polaris_LM39_49FOVs'
 main_path = os.path.join(main_dir, 'Data/benchmarking/polaris/liver')
 info_path = '../genebitdict_liver.yml'  # the raw image and decoding output folders are set in this file
 coord_cache_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final')
-fpkm_path = os.path.join(main_dir, "Data/60uM/codebook/fpkm_data.tsv")
+fpkm_path = os.path.join(main_dir, "Data/LM39_tissue/codebook/fpkm_data.tsv")
 output_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final/polaris_LM39tissue_result_edgecrop/colocalization_output')
 nfov = 49
 
@@ -174,7 +174,7 @@ GS_training_df.to_csv(os.path.join(output_path, dataset_name + '_GuidestarGenes_
 ### Visualization ###
 gene = 'Acly'
 fov = '00'
-GS_img = readDoryImg(os.path.join(main_dir, "Data/60uM/")+ bit_gene_dict_Guidestar[gene] +'_'+ fov + '.dax')
+GS_img = readDoryImg(os.path.join(main_dir, "Data/LM39_tissue/")+ bit_gene_dict_Guidestar[gene] +'_'+ fov + '.dax')
 
 plt.figure(figsize=(16,16))
 plt.imshow(GS_img,cmap='gray', vmin=0, vmax=np.percentile(GS_img, 99.9))

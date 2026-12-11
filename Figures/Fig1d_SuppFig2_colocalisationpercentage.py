@@ -26,7 +26,7 @@ output_dir = '/path_to_output_folder/'
 coloc_dir = data_folder('../genebitdict_cell.yml', 'colocalisation_outpath')
 GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training_extendedmisid.csv')
 merfish_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_MerfishData_extendedmisid.csv')
-fpkm_path = '../Data/100uM/codebook/fpkm_data.tsv'
+fpkm_path = '../Data/LM39_cell/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 colocalization_counts_filepath = '../DataForFigures/Cell_LM39_25FOVs_Colocalisation_counts.csv'
 genelist = ['Acly', 'Gpam','Hnf4a','Ube2z']
@@ -95,7 +95,7 @@ fig.savefig(os.path.join(output_dir,'cell_negcontrol_bar_Guidestar_horizontal.sv
 coloc_dir = data_folder('../genebitdict_liver.yml', 'colocalisation_outpath')
 GS_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_GuidestarGenes_training_extendedmisid.csv')
 merfish_filepath = os.path.join(coloc_dir, 'Liver_LM39_49FOVs_MerfishData_extendedmisid.csv')
-fpkm_path = '../Data/60uM/codebook/fpkm_data.tsv'
+fpkm_path = '../Data/LM39_tissue/codebook/fpkm_data.tsv'
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 colocalization_counts_filepath = '../DataForFigures/Liver_LM39_49FOVs_Colocalisation_counts.csv'
 genelist = ['Hnf4a','Pigr','Gpam','Acly']

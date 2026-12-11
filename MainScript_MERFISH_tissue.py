@@ -42,7 +42,7 @@ from tkinter import filedialog
 root = tk.Tk()
 root.withdraw()
 
-data_path = filedialog.askdirectory(title="Please select data directory") # your raw folder path containing 60uM tissue
+data_path = filedialog.askdirectory(title="Please select data directory") # your raw folder path containing the LM39 liver tissue data (Data/LM39_tissue)
 
 root.destroy()
 

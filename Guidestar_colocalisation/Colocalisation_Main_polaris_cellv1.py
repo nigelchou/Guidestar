@@ -22,7 +22,7 @@ dataset_name = 'Polaris_LM39_cell_25FOVs'
 main_path = os.path.join(main_dir, 'Data/benchmarking/polaris/cell/')
 info_path = '../genebitdict_cell.yml'  # the raw image and decoding output folders are set in this file
 coord_cache_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final/polaris_LM39cell_result_edgecrop')
-fpkm_path = os.path.join(main_dir, "Data/100uM/codebook/fpkm_data.tsv")
+fpkm_path = os.path.join(main_dir, "Data/LM39_cell/codebook/fpkm_data.tsv")
 output_path = os.path.join(main_path, 'Relaxed Bernoulli_thresh0.85_GS_chrco_img_regi_final/polaris_LM39cell_result_edgecrop/colocalization_output_final')
 nfov = 25
 
@@ -177,7 +177,7 @@ Allgenes_Merfish_df.to_csv(os.path.join(output_path, dataset_name + '_MerfishDat
 ### Visualization ###
 gene = 'Gpam'
 fov = '07'
-GS_img = readDoryImg(os.path.join(main_dir, 'Data/100uM/')+bit_gene_dict_Guidestar[gene] +'_'+ fov + '.dax')
+GS_img = readDoryImg(os.path.join(main_dir, 'Data/LM39_cell/')+bit_gene_dict_Guidestar[gene] +'_'+ fov + '.dax')
 
 plt.figure(figsize=(16,16))
 plt.imshow(GS_img,cmap='gray', vmin=0, vmax=np.percentile(GS_img, 99.9))

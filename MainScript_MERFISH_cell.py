@@ -42,7 +42,7 @@ from tkinter import filedialog
 root = tk.Tk()
 root.withdraw()
 
-data_path = filedialog.askdirectory(title="Please select data directory") # your raw folder path containing 100uM cells
+data_path = filedialog.askdirectory(title="Please select data directory") # your raw folder path containing the LM39 cell line data (Data/LM39_cell)
 
 root.destroy()
 

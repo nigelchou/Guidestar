@@ -42,7 +42,7 @@ coloc_dir = os.path.join(main_dir, info_dict['colocalisation_outpath'])
 
 GS_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_GuidestarGenes_training.csv')
 merfish_filepath = os.path.join(coloc_dir, 'Cell_LM39_25FOVs_MerfishData.csv')
-fpkm_path = os.path.join(main_dir, 'Data/100uM/codebook/fpkm_data.tsv')
+fpkm_path = os.path.join(main_dir, 'Data/LM39_cell/codebook/fpkm_data.tsv')
 df_fpkm = pd.read_csv(fpkm_path, sep='\t', header=None, names=['genes','FPKM'])
 
 GS_genes_data = pd.read_csv(GS_filepath)

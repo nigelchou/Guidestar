@@ -150,9 +150,9 @@ merfish_path = os.path.join(main_dir, info_dict['merfish_outpath']) # to load th
 triton_channel_dict = {'Cy7':0, #channel name: frame number in tif
                        'Cy5':1,
                        'Alexa594':2}
-# merfish_path = os.path.join(main_dir, "Data/100uM/output/user_25FOVs_mag0_10_lc400_20240606_1743/")#info_dict['merfish_outpath'] #raw_folder + info_dict['merfish_outpath']
-#os.path.join(main_dir, 'Data/60uM/output/user_49FOVs_mag0_10_lc400_20230119_1054_newsizefeat/')
-#os.path.join(main_dir, "Data/100uM/output/user_25FOVs_mag0_10_lc400_20241119_1354/")#info_dict['merfish_outpath'] #raw_folder + info_dict['merfish_outpath']
+# merfish_path = os.path.join(main_dir, "Data/LM39_cell/output/user_25FOVs_mag0_10_lc400_20240606_1743/")#info_dict['merfish_outpath'] #raw_folder + info_dict['merfish_outpath']
+#os.path.join(main_dir, 'Data/LM39_tissue/output/user_49FOVs_mag0_10_lc400_20230119_1054_newsizefeat/')
+#os.path.join(main_dir, "Data/LM39_cell/output/user_25FOVs_mag0_10_lc400_20241119_1354/")#info_dict['merfish_outpath'] #raw_folder + info_dict['merfish_outpath']
 
 group_spot_merfish = create_Merfish_obj_polaris(coord_cache_path, gene_list_merfish, microscope_type='Triton') # only create spot objects for GS genes (in Merfish output)
 group_spot_merfish_shift = create_shift_spot_obj(raw_folder,  merfish_path, bit_gene_dict_Guidestar, group_spot_merfish, microscope='Triton', mer_img_type = 'ref_bit', ref_hyb='01', ref_channel='Cy5')
@@ -217,7 +217,7 @@ GS_training_df.to_csv(os.path.join(output_path, dataset_name + '_GuidestarGenes_
 ### Visualization ###
 gene = 'Itpr1'
 fov = '003_005'
-# GS_img = readDoryImg(os.path.join(main_dir, 'Data/100uM/')+bit_gene_dict_Guidestar[gene] +'_'+ fov + '.dax')
+# GS_img = readDoryImg(os.path.join(main_dir, 'Data/LM39_cell/')+bit_gene_dict_Guidestar[gene] +'_'+ fov + '.dax')
 GS_img = tifffile.imread(os.path.join(main_dir, 'Data/20250728_Lm50GS_mbrain_3cT3/S10/hyb08_1/hyb08_1_MMStack_1-Pos_000_004.ome.tif'))
 
 plt.figure(figsize=(16,16))

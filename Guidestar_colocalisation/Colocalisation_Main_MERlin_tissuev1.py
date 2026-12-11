@@ -21,7 +21,7 @@ def txt_to_dict(yml_file):
 dataset_name = 'MERlin_LM39_49FOVs'
 info_path = '../genebitdict_liver.yml'  # the raw image and decoding output folders are set in this file
 coord_cache_path = os.path.join(main_dir, 'Data/benchmarking/merlin/liver/') # folder containing the Adaptivefilter_{FOV}.csv files
-fpkm_path = os.path.join(main_dir, "Data/60uM/codebook/fpkm_data.tsv")
+fpkm_path = os.path.join(main_dir, "Data/LM39_tissue/codebook/fpkm_data.tsv")
 output_path = os.path.join(coord_cache_path, 'colocalization_output')
 nfov = 49
 
@@ -136,7 +136,7 @@ import numpy as np
 
 gene_viz = 'Acly'
 fov = '03'
-GS_img = readDoryImg(os.path.join(main_dir, f'Data/60uM/{bit_gene_dict_Guidestar[gene_viz]}_{fov}.dax'))
+GS_img = readDoryImg(os.path.join(main_dir, f'Data/LM39_tissue/{bit_gene_dict_Guidestar[gene_viz]}_{fov}.dax'))
 merfish_mip_img = readDoryImg(os.path.join(merfish_path, f'FOV_{fov}_normalized_clipped_1x2048x2048_maxintprojected_scaledtomax.dax'))
 reg_merfish_mip_img,_ = register_slice(GS_img,merfish_mip_img)
 plt.figure(figsize=(50,50))
@@ -156,7 +156,7 @@ plt.savefig(os.path.join(output_path, f'check_colocalization_{gene_viz}_{fov}.sv
 
 gene_viz = 'Acly'
 fov = '02'
-GS_img = readDoryImg(os.path.join(main_dir, f'Data/60uM/{bit_gene_dict_Guidestar[gene_viz]}_{fov}.dax'))
+GS_img = readDoryImg(os.path.join(main_dir, f'Data/LM39_tissue/{bit_gene_dict_Guidestar[gene_viz]}_{fov}.dax'))
 # Prepare the image
 plt.figure(figsize=(10, 10))
 plt.imshow(GS_img, cmap='gray', origin='upper', vmin=0, vmax=np.percentile(GS_img, 99.9))  # Adjust origin if needed
