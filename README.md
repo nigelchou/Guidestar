@@ -1,4 +1,4 @@
-# Guidestar: a spike-in approach to improve RNA detection accuracy in imaging-based spatial transcriptomics
+# Guidestar: a spike-in approach to evaluate and improve RNA detection accuracy in imaging-based spatial transcriptomics
 
 
 ### Jazlynn Xiu Min Tan\*, Lurong Wang, Wan Yi Seow, Jeeranan Boonruangkan, Mike Huang, Jiamin Toh, Xinrui Zhou, Kok Hao Chen, Nigel Chou
